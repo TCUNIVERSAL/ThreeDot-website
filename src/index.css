@@ -1,0 +1,215 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --parchment: #f6f3ed;
+  --parchment-card: #ffffff;
+  --parchment-subtle: #ece7de;
+  --charcoal: #111315;
+  --charcoal-2: #24272a;
+  --slate: #55575b;
+  --muted: #8e8a80;
+  --gold: #b88628;
+  --gold-light: #d4a038;
+  --gold-dark: #8c6218;
+  --line: #e2ddd5;
+  --line-subtle: #ede8df;
+  --max: 1240px;
+}
+
+@layer base {
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    scroll-behavior: auto;
+    font-family: "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: var(--parchment);
+    color: var(--charcoal);
+    color-scheme: light;
+  }
+
+  body {
+    background: var(--parchment);
+    color: var(--charcoal);
+    font-family: "DM Sans", sans-serif;
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: "Manrope", sans-serif;
+    color: var(--charcoal);
+  }
+
+  /* Custom Luxury Minimal Scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #f6f3ed;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #d4cec2;
+    border-radius: 3px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--gold);
+  }
+}
+
+@layer utilities {
+  .text-gold {
+    color: var(--gold);
+  }
+
+  .text-gold-light {
+    color: var(--gold-light);
+  }
+
+  .bg-parchment {
+    background-color: var(--parchment);
+  }
+
+  .bg-parchment-subtle {
+    background-color: var(--parchment-subtle);
+  }
+
+  .bg-parchment-card {
+    background-color: var(--parchment-card);
+  }
+
+  .border-line {
+    border-color: var(--line);
+  }
+
+  .container-site {
+    width: min(var(--max), calc(100% - 10vw));
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .eyebrow {
+    color: var(--gold);
+    text-transform: uppercase;
+    letter-spacing: 0.22em;
+    font-size: 11px;
+    font-weight: 700;
+    margin-bottom: 16px;
+    font-family: "Space Mono", monospace, sans-serif;
+  }
+
+  .button-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 24px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 700;
+    background: #111315;
+    color: #ffffff;
+    border: 1px solid #111315;
+    transition: all 0.25s ease;
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(17, 19, 21, 0.1);
+  }
+
+  .button-primary:hover {
+    background: var(--gold);
+    border-color: var(--gold);
+    color: #ffffff;
+    box-shadow: 0 6px 20px rgba(184, 134, 40, 0.3);
+    transform: translateY(-1px);
+  }
+
+  .button-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 24px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+    border: 1px solid var(--line);
+    color: #111315;
+    background: #ffffff;
+    transition: all 0.25s ease;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  }
+
+  .button-secondary:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+    background: #faf8f5;
+    transform: translateY(-1px);
+  }
+}
+
+/* Intro Frame Canvas & Vignette */
+.intro-vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 50% 48%, transparent 35%, rgba(0, 0, 0, .22) 72%, rgba(0, 0, 0, .72) 100%),
+    linear-gradient(to top, rgba(0, 0, 0, .6), transparent 35%);
+}
+
+@keyframes scrollPulse {
+  0%,
+  100% {
+    transform: scaleY(0.5);
+    transform-origin: top;
+    opacity: 0.3;
+  }
+
+  50% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+
+.scroll-pulse-line {
+  display: block;
+  width: 1px;
+  height: 34px;
+  margin: 9px auto 0;
+  background: linear-gradient(var(--gold), transparent);
+  animation: scrollPulse 1.5s ease-in-out infinite;
+}
+
+/* Infinite Smooth Horizontal Marquee */
+@keyframes marqueeLeft {
+  0% {
+    transform: translateX(0%);
+  }
+
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee-slow {
+  display: flex;
+  width: max-content;
+  animation: marqueeLeft 38s linear infinite;
+}
+
+.animate-marquee-slow:hover {
+  animation-play-state: paused;
+}
