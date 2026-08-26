@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import {
-  ArrowRight, TrendingUp, ShieldCheck, Activity, Sparkles, Building2,
+  ArrowRight, TrendingUp, ShieldCheck, Activity, Building2,
   Phone, Mail, Globe, RotateCcw, MessageCircle, Send, Megaphone,
   Mic, Headphones, Package, FileSearch, BrainCircuit, Bot, Users,
   ClipboardCheck, Layers, BarChart3, PieChart, QrCode, Share2
@@ -430,7 +430,7 @@ export default function ProjectShowcase({ onOpenContact }) {
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-8 mb-10">
           <div className="max-w-[720px]">
             <div className="eyebrow flex items-center gap-2 text-[#b88628]">
-              <Sparkles className="w-3.5 h-3.5 text-[#b88628]" />
+              <Layers className="w-3.5 h-3.5 text-[#b88628]" />
               <span>Our products & solutions</span>
             </div>
             <h2 className="font-heading font-extrabold text-[clamp(34px,4.5vw,60px)] leading-[1.02] tracking-[-0.055em] text-[#111315]">
@@ -463,11 +463,6 @@ export default function ProjectShowcase({ onOpenContact }) {
 
           {/* Left Column: Product Details */}
           <div className="lg:col-span-5">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[rgba(184,134,40,0.1)] border border-[rgba(184,134,40,0.3)] text-[#b88628] text-[11px] font-mono tracking-widest uppercase mb-6 font-bold">
-              <Sparkles className="w-3.5 h-3.5" />
-              <span>{active.badge}</span>
-            </div>
-
             <div className="font-mono text-xs uppercase tracking-widest text-[#8e8a80] mb-2 font-semibold">{active.label}</div>
             <h2 className="font-heading font-extrabold text-[clamp(28px,3.5vw,48px)] text-[#111315] leading-tight mb-6">
               {active.title}

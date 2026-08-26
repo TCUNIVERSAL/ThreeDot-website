@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowUpRight, Sparkles } from 'lucide-react';
+import { ArrowUpRight, Boxes } from 'lucide-react';
 
 export default function Services({ onOpenContact }) {
   const services = [
@@ -52,7 +52,7 @@ export default function Services({ onOpenContact }) {
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-8">
           <div className="max-w-[720px]">
             <div className="eyebrow flex items-center gap-2 text-[#b88628]">
-              <Sparkles className="w-3.5 h-3.5 text-[#b88628]" />
+              <Boxes className="w-3.5 h-3.5 text-[#b88628]" />
               <span>What we build</span>
             </div>
             <h2 className="font-heading font-extrabold text-[clamp(34px,4.5vw,60px)] leading-[1.02] tracking-[-0.055em] text-[#111315]">
