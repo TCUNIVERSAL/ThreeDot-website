@@ -1,13 +1,29 @@
 <!DOCTYPE html>
-<html lang="en" class="bg-[#f6f3ed] text-[#111315]">
+<html lang="en">
 
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
-  <title>ThreeDot — Build Smarter. Move Faster.</title>
-  <meta name="description" content="ThreeDot — AI-powered software, automation and digital transformation solutions." />
-  <meta name="theme-color" content="#f6f3ed" />
+  <title>ThreeDot — Autonomous AI Systems & Custom Software Engineering</title>
+  <meta name="description" content="ThreeDot — Autonomous AI systems, enterprise ERPs, and custom software engineered for scalable business operations." />
   <link rel="icon" type="image/png" href="/three-dot-logo.png" />
+
+  <!-- Prevent Theme Flash -->
+  <script>
+    (function() {
+      try {
+        const savedTheme = localStorage.getItem('theme');
+        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        if (savedTheme === 'dark' || (!savedTheme && prefersDark)) {
+          document.documentElement.classList.add('dark');
+          document.documentElement.setAttribute('data-theme', 'dark');
+        } else {
+          document.documentElement.classList.remove('dark');
+          document.documentElement.setAttribute('data-theme', 'light');
+        }
+      } catch (e) {}
+    })();
+  </script>
 
   <!-- Google Fonts: Manrope & DM Sans & Space Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -18,7 +34,7 @@
 </head>
 
 <body
-  class="bg-[#f6f3ed] text-[#111315] antialiased selection:bg-[#b88628] selection:text-[#ffffff] overflow-x-hidden min-h-screen">
+  class="bg-[#f6f3ed] dark:bg-[#111315] text-[#111315] dark:text-[#f6f3ed] antialiased selection:bg-[#b88628] selection:text-[#ffffff] overflow-x-hidden min-h-screen transition-colors duration-400">
   <div id="root"></div>
   <script type="module" src="/src/main.jsx"></script>
 </body>

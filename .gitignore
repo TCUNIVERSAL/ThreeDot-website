@@ -33,3 +33,13 @@ dist-ssr
 
 # Agent files
 .agents
+
+# Media & Videos
+*.mp4
+*.mov
+*.avi
+*.wmv
+
+# Test Results
+test-results/
+

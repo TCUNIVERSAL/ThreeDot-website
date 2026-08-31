@@ -286,41 +286,147 @@ function WhatsAppMockup() {
 }
 
 function VoiceAIMockup() {
+  const [isPlaying, setIsPlaying] = useState(false);
+  const [activeSample, setActiveSample] = useState(0);
+
+  const samples = [
+    {
+      command: '"Send housekeeping to Room 412 — extra towels and minibar restock"',
+      assignee: 'Raj Kumar — Housekeeping',
+      action: 'Assigned: Room 412 — Towels + Minibar',
+      status: 'DISPATCHED',
+      tag: 'HOTEL OPS',
+    },
+    {
+      command: '"Priority emergency plumbing dispatch to Suite 305 — leak confirmed"',
+      assignee: 'Amit Sharma — Maintenance',
+      action: 'Urgent: Suite 305 — Water Line Repair',
+      status: 'IN PROGRESS',
+      tag: 'FACILITIES',
+    },
+    {
+      command: '"Prepare VIP champagne service and airport transfer for Room 601"',
+      assignee: 'Priya Mehta — Concierge',
+      action: 'Scheduled: 6:30 PM Airport Escort',
+      status: 'CONFIRMED',
+      tag: 'VIP SERVICE',
+    },
+  ];
+
+  const current = samples[activeSample];
+
   return (
-    <div className="relative rounded-3xl bg-[#ffffff] border border-[#e2ddd5] p-5 md:p-7 shadow-[0_20px_50px_rgba(0,0,0,0.06)]">
+    <div className="relative rounded-3xl bg-[#ffffff] border border-[#e2ddd5] p-5 md:p-7 shadow-[0_20px_50px_rgba(0,0,0,0.06)] hover:border-[#b88628]/40 transition-all duration-300">
       <div className="flex items-center justify-between pb-4 border-b border-[#e2ddd5] mb-5">
         <div className="flex items-center gap-3">
           <div className="flex gap-1.5"><span className="w-2.5 h-2.5 rounded-full bg-red-400" /><span className="w-2.5 h-2.5 rounded-full bg-yellow-400" /><span className="w-2.5 h-2.5 rounded-full bg-emerald-500" /></div>
           <div className="h-4 w-[1px] bg-[#e2ddd5] mx-1" />
-          <span className="text-[11px] font-mono text-[#111315] font-semibold flex items-center gap-1.5"><Headphones className="w-3.5 h-3.5 text-[#b88628]" />VOICE AI // STAFF DISPATCH</span>
+          <span className="text-[11px] font-mono text-[#111315] font-semibold flex items-center gap-1.5"><Headphones className="w-3.5 h-3.5 text-[#b88628]" />VOICE AI // AUTONOMOUS DISPATCH</span>
         </div>
-        <div className="flex items-center gap-2"><span className="w-2 h-2 rounded-full bg-[#b88628] animate-pulse" /><span className="text-[10px] font-mono uppercase tracking-wider text-[#b88628] font-bold">LISTENING</span></div>
+        <div className="flex items-center gap-2">
+          <span className={`w-2 h-2 rounded-full ${isPlaying ? 'bg-emerald-500 animate-ping' : 'bg-[#b88628] animate-pulse'}`} />
+          <span className="text-[10px] font-mono uppercase tracking-wider text-[#b88628] font-bold">
+            {isPlaying ? 'STREAMING AUDIO' : 'READY TO PLAY'}
+          </span>
+        </div>
       </div>
-      {/* Voice Waveform Animation */}
+
+      {/* Voice Waveform Animation & Playback Controller */}
       <div className="p-5 rounded-2xl bg-[#f6f3ed] border border-[#e2ddd5] mb-5 text-center">
-        <div className="flex items-center justify-center gap-1 mb-4 h-14">
-          {[28, 52, 36, 68, 44, 72, 38, 56, 30, 62, 48, 70, 34, 58, 42].map((h, i) => (
-            <div key={i} className="w-1.5 rounded-full bg-gradient-to-t from-[#8c6218] to-[#b88628]" style={{ height: `${h}%`, animation: `pulse ${0.6 + i * 0.08}s ease-in-out infinite alternate` }} />
+        <div className="flex items-center justify-between gap-2 mb-3">
+          <button
+            onClick={() => setIsPlaying(!isPlaying)}
+            className="px-3.5 py-1.5 rounded-full bg-[#111315] hover:bg-[#b88628] text-white text-[11px] font-mono font-bold flex items-center gap-1.5 transition-colors cursor-pointer shadow-xs"
+          >
+            <span>{isPlaying ? '❚❚ PAUSE' : '▶ SIMULATE VOICE'}</span>
+          </button>
+
+          <div className="flex items-center gap-1">
+            {samples.map((s, idx) => (
+              <button
+                key={s.tag}
+                onClick={() => {
+                  setActiveSample(idx);
+                  setIsPlaying(true);
+                }}
+                className={`text-[10px] font-mono font-bold px-2 py-1 rounded-md transition-all ${
+                  activeSample === idx
+                    ? 'bg-[#b88628] text-white'
+                    : 'bg-white text-[#555] border border-[#e2ddd5] hover:border-[#b88628]'
+                }`}
+              >
+                {s.tag}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        {/* Dynamic Waveform Bars */}
+        <div className="flex items-center justify-center gap-1 mb-3 h-14">
+          {[28, 52, 36, 68, 44, 72, 38, 56, 30, 62, 48, 70, 34, 58, 42, 65, 30, 50, 40].map((h, i) => (
+            <div
+              key={i}
+              className="w-1.5 rounded-full bg-gradient-to-t from-[#8c6218] to-[#b88628] transition-all duration-150"
+              style={{
+                height: isPlaying ? `${Math.sin(i * 0.5 + (isPlaying ? 2 : 0)) * 30 + 40}%` : `${h * 0.4}%`,
+                animation: isPlaying ? `pulse ${0.4 + (i % 5) * 0.1}s ease-in-out infinite alternate` : 'none',
+              }}
+            />
           ))}
         </div>
-        <div className="text-xs font-mono text-[#b88628] font-bold mb-1">"Send housekeeping to Room 412 — extra towels and minibar restock"</div>
-        <div className="text-[10px] text-[#5e6064]">Voice command recognized • Processing dispatch...</div>
+
+        <div className="text-xs font-mono text-[#b88628] font-bold mb-1 leading-snug">
+          {current.command}
+        </div>
+        <div className="text-[10px] text-[#5e6064]">
+          {isPlaying ? 'Neural speech recognized in 240ms • Generating structured dispatch payload...' : 'Click "Simulate Voice" to preview real-time task extraction'}
+        </div>
       </div>
+
       {/* Task Assignment Feed */}
       <div className="space-y-2.5 mb-4">
-        <div className="flex items-center justify-between p-3 rounded-2xl bg-[#f6f3ed] border border-[#e2ddd5]">
-          <div className="flex items-center gap-2.5"><span className="w-7 h-7 rounded-full bg-emerald-100 border border-emerald-300 text-emerald-800 flex items-center justify-center text-[10px] font-bold">RK</span><div><div className="text-xs font-semibold text-[#111315]">Raj Kumar — Housekeeping</div><div className="text-[10px] text-[#5e6064]">Assigned: Room 412 — Towels + Minibar</div></div></div>
-          <span className="text-[10px] font-mono text-emerald-700 font-bold">DISPATCHED</span>
+        <div className="flex items-center justify-between p-3 rounded-2xl bg-[#ffffff] border border-[#e2ddd5] shadow-xs">
+          <div className="flex items-center gap-2.5">
+            <span className="w-7 h-7 rounded-full bg-emerald-100 border border-emerald-300 text-emerald-800 flex items-center justify-center text-[10px] font-bold">
+              AI
+            </span>
+            <div>
+              <div className="text-xs font-semibold text-[#111315]">{current.assignee}</div>
+              <div className="text-[10px] text-[#5e6064]">{current.action}</div>
+            </div>
+          </div>
+          <span className="text-[10px] font-mono text-emerald-700 font-bold px-2 py-0.5 rounded bg-emerald-50 border border-emerald-200">
+            {current.status}
+          </span>
         </div>
+
         <div className="flex items-center justify-between p-3 rounded-2xl bg-[#f6f3ed] border border-[#e2ddd5]">
-          <div className="flex items-center gap-2.5"><span className="w-7 h-7 rounded-full bg-[rgba(184,134,40,0.15)] border border-[#b88628]/30 text-[#b88628] flex items-center justify-center text-[10px] font-bold">SP</span><div><div className="text-xs font-semibold text-[#111315]">Sita Patel — Room Service</div><div className="text-[10px] text-[#5e6064]">Completed: Room 308 — Dinner Tray</div></div></div>
+          <div className="flex items-center gap-2.5">
+            <span className="w-7 h-7 rounded-full bg-[rgba(184,134,40,0.15)] border border-[#b88628]/30 text-[#b88628] flex items-center justify-center text-[10px] font-bold">
+              SP
+            </span>
+            <div>
+              <div className="text-xs font-semibold text-[#111315]">Sita Patel — Room Service</div>
+              <div className="text-[10px] text-[#5e6064]">Completed: Room 308 — Dinner Tray</div>
+            </div>
+          </div>
           <span className="text-[10px] font-mono text-[#b88628] font-bold">DONE ✓</span>
         </div>
       </div>
+
       <div className="grid grid-cols-3 gap-3">
-        <div className="p-3 rounded-2xl bg-[#f6f3ed] border border-[#e2ddd5] text-center"><div className="text-[10px] font-mono text-[#5e6064] font-semibold">TASKS TODAY</div><div className="text-lg font-bold text-[#b88628] mt-1">127</div></div>
-        <div className="p-3 rounded-2xl bg-[#f6f3ed] border border-[#e2ddd5] text-center"><div className="text-[10px] font-mono text-[#5e6064] font-semibold">AVG RESPONSE</div><div className="text-lg font-bold text-[#111315] mt-1">2.4m</div></div>
-        <div className="p-3 rounded-2xl bg-[#f6f3ed] border border-[#e2ddd5] text-center"><div className="text-[10px] font-mono text-[#5e6064] font-semibold">SLA MET</div><div className="text-lg font-bold text-emerald-700 mt-1">100%</div></div>
+        <div className="p-3 rounded-2xl bg-[#f6f3ed] border border-[#e2ddd5] text-center">
+          <div className="text-[10px] font-mono text-[#5e6064] font-semibold">TASKS TODAY</div>
+          <div className="text-lg font-bold text-[#b88628] mt-1">127</div>
+        </div>
+        <div className="p-3 rounded-2xl bg-[#f6f3ed] border border-[#e2ddd5] text-center">
+          <div className="text-[10px] font-mono text-[#5e6064] font-semibold">AVG RESPONSE</div>
+          <div className="text-lg font-bold text-[#111315] mt-1">2.4m</div>
+        </div>
+        <div className="p-3 rounded-2xl bg-[#f6f3ed] border border-[#e2ddd5] text-center">
+          <div className="text-[10px] font-mono text-[#5e6064] font-semibold">SLA MET</div>
+          <div className="text-lg font-bold text-emerald-700 mt-1">100%</div>
+        </div>
       </div>
     </div>
   );
@@ -420,24 +526,24 @@ export default function ProjectShowcase({ onOpenContact }) {
   const MockupComponent = mockupComponents[active.id];
 
   return (
-    <section id="work" className="py-28 md:py-36 border-b border-[#e2ddd5] bg-[#ece7de] relative overflow-hidden">
+    <section id="work" className="py-28 md:py-36 border-b border-[#e2ddd5] dark:border-white/10 bg-[#ece7de] dark:bg-[#151719] relative overflow-hidden transition-colors duration-400">
       {/* Ambient Glow */}
       <div className="absolute top-1/3 right-10 w-96 h-96 bg-[rgba(184,134,40,0.08)] rounded-full blur-3xl pointer-events-none" />
 
-      <div className="w-[min(var(--max),calc(100%-10vw))] mx-auto relative z-10">
+      <div className="w-full max-w-[1720px] px-6 sm:px-10 lg:px-14 mx-auto relative z-10">
 
         {/* Section Head */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-8 mb-10">
-          <div className="max-w-[720px]">
+          <div className="max-w-[760px]">
             <div className="eyebrow flex items-center gap-2 text-[#b88628]">
               <Layers className="w-3.5 h-3.5 text-[#b88628]" />
               <span>Our products & solutions</span>
             </div>
-            <h2 className="font-heading font-extrabold text-[clamp(34px,4.5vw,60px)] leading-[1.02] tracking-[-0.055em] text-[#111315]">
+            <h2 className="font-heading font-extrabold text-[clamp(34px,4.5vw,60px)] leading-[1.02] tracking-[-0.055em] text-[#111315] dark:text-white">
               Built for the real world.
             </h2>
           </div>
-          <p className="text-[#55575b] text-[15px] leading-[1.7] max-w-[360px]">
+          <p className="text-[#55575b] dark:text-[#a3a099] text-[15px] leading-[1.7] max-w-[380px]">
             Every system is measured by operational velocity, revenue impact, and architectural durability.
           </p>
         </div>
@@ -448,10 +554,11 @@ export default function ProjectShowcase({ onOpenContact }) {
             <button
               key={p.id}
               onClick={() => setActiveIdx(i)}
-              className={`px-4 py-2 rounded-full text-[11px] font-mono uppercase tracking-wider transition-all duration-300 cursor-pointer whitespace-nowrap ${activeIdx === i
-                ? 'bg-[#111315] text-[#ffffff] font-bold shadow-sm'
-                : 'bg-[#ffffff] text-[#5e6064] border border-[#e2ddd5] hover:border-[#b88628] hover:text-[#b88628]'
-                }`}
+              className={`px-4 py-2 rounded-full text-[11px] font-mono uppercase tracking-wider transition-all duration-300 cursor-pointer whitespace-nowrap ${
+                activeIdx === i
+                  ? 'bg-[#111315] dark:bg-white text-[#ffffff] dark:text-[#111315] font-bold shadow-sm'
+                  : 'bg-[#ffffff] dark:bg-[#181a1c] text-[#5e6064] dark:text-[#a3a099] border border-[#e2ddd5] dark:border-white/10 hover:border-[#b88628] hover:text-[#b88628]'
+              }`}
             >
               {p.label}
             </button>
@@ -463,12 +570,12 @@ export default function ProjectShowcase({ onOpenContact }) {
 
           {/* Left Column: Product Details */}
           <div className="lg:col-span-5">
-            <div className="font-mono text-xs uppercase tracking-widest text-[#8e8a80] mb-2 font-semibold">{active.label}</div>
-            <h2 className="font-heading font-extrabold text-[clamp(28px,3.5vw,48px)] text-[#111315] leading-tight mb-6">
+            <div className="font-mono text-xs uppercase tracking-widest text-[#8e8a80] dark:text-[#a3a099] mb-2 font-semibold">{active.label}</div>
+            <h2 className="font-heading font-extrabold text-[clamp(28px,3.5vw,48px)] text-[#111315] dark:text-white leading-tight mb-6">
               {active.title}
             </h2>
 
-            <p className="text-[15px] text-[#55575b] leading-relaxed mb-8">
+            <p className="text-[15px] text-[#55575b] dark:text-[#a3a099] leading-relaxed mb-8">
               {active.description}
             </p>
 
@@ -482,8 +589,8 @@ export default function ProjectShowcase({ onOpenContact }) {
                       <FeatIcon className="w-3 h-3" />
                     </div>
                     <div>
-                      <div className="text-sm font-bold text-[#111315]">{feat.name}</div>
-                      <div className="text-xs text-[#55575b]">{feat.desc}</div>
+                      <div className="text-sm font-bold text-[#111315] dark:text-white">{feat.name}</div>
+                      <div className="text-xs text-[#55575b] dark:text-[#a3a099]">{feat.desc}</div>
                     </div>
                   </div>
                 );
