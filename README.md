@@ -1,277 +1,299 @@
-# ThreeDot Software Solutions — Web Platform
+# THREE•DOT — Engineering & AI Systems Partner
 
-> **Official Website & Digital Showcase for ThreeDot Software Solutions**  
-> *"We turn business problems into working systems."*
+<div align="center">
+
+![ThreeDot Logo](public/three-dot-logo.png)
+
+**Human-centered digital systems, engineered to scale cleanly.**
+
+[![React](https://img.shields.io/badge/React-18.3.1-61DAFB?style=for-the-badge&logo=react&logoColor=black)](https://react.dev/)
+[![Vite](https://img.shields.io/badge/Vite-6.0.3-646CFF?style=for-the-badge&logo=vite&logoColor=white)](https://vitejs.dev/)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-3.4.16-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white)](https://tailwindcss.com/)
+[![GSAP](https://img.shields.io/badge/GSAP-3.15.0-88CE02?style=for-the-badge&logo=greensock&logoColor=white)](https://greensock.com/gsap/)
+[![Lenis](https://img.shields.io/badge/Lenis-Smooth_Scroll-black?style=for-the-badge)](https://lenis.darkroom.engineering/)
+[![License](https://img.shields.io/badge/License-MIT-blue.svg?style=for-the-badge)](LICENSE)
+
+[Live Demo](https://threedot.tech) • [Report Bug](https://github.com/TCUNIVERSAL/ThreeDot-website/issues) • [Request Feature](https://github.com/TCUNIVERSAL/ThreeDot-website/issues)
+
+</div>
 
 ---
 
 ## 📖 Table of Contents
-1. [Overview & Project Purpose](#-overview--project-purpose)
-2. [Tech Stack & Dependencies](#-tech-stack--dependencies)
-3. [Architecture & Directory Structure](#-architecture--directory-structure)
-4. [Design System & Theme Tokens](#-design-system--theme-tokens)
-5. [Component Map & Breakdown](#-component-map--breakdown)
-6. [AI Agent & Model Guidance (Editing & Customization)](#-ai-agent--model-guidance-editing--customization)
-7. [Manual Installation & Run Guide](#-manual-installation--run-guide)
-8. [Deployment Guide](#-deployment-guide)
-9. [MCP Integration Notes](#-mcp-integration-notes)
+
+- [Overview](#-overview)
+- [Key Features](#-key-features)
+- [Tech Stack](#-tech-stack)
+- [Getting Started (Manual Setup)](#-getting-started-manual-setup)
+  - [Prerequisites](#prerequisites)
+  - [Installation](#installation)
+  - [Running Locally](#running-locally)
+  - [Building for Production](#building-for-production)
+  - [Previewing the Build](#previewing-the-build)
+- [Project Architecture & Directory Structure](#-project-architecture--directory-structure)
+- [Design System & Theme Tokens](#-design-system--theme-tokens)
+- [Pages & Routing](#-pages--routing)
+- [Deployment](#-deployment)
+- [Troubleshooting & Common Issues](#-troubleshooting--common-issues)
+- [Team & Contact](#-team--contact)
 
 ---
 
-## 🌟 Overview & Project Purpose
+## 🌟 Overview
 
-**ThreeDot Software Solutions** is a modern, high-performance, single-page marketing and product showcase website built for an AI and software development agency. The website showcases custom software development services, AI innovations, automation engines, and flagship SaaS products.
+**THREE•DOT** is a high-performance web platform built for an elite digital engineering and AI systems studio. The platform combines luxury editorial aesthetics (parchment surfaces, crisp typography, and warm gold metallic accents) with cutting-edge 3D interactive perspectives and kinetic scroll animations.
 
-### Key Highlights
-* **Luxury Editorial Aesthetics**: Modern parchment background (`#f6f3ed`), crisp charcoal typography (`#111315`), and warm metallic gold accents (`#b88628`).
-* **High-Fidelity Animations**: Kinetic typography via **GSAP** (`SplitText`), momentum smooth scrolling powered by **Lenis**, and responsive interactive mockups.
-* **Conversion-Driven**: Instant WhatsApp team routing for founders/leads and responsive contact modals.
-* **Mobile-First & Responsive**: Tailored multi-column grid layouts for desktop and optimized single-column flows for mobile devices.
+We architect high-performance web products, custom integrations, autonomous AI systems, and enterprise data infrastructure for modern organizations worldwide.
 
 ---
 
-## 🛠 Tech Stack & Dependencies
+## ✨ Key Features
 
-### Core Framework & Build Tools
-| Technology | Version | Purpose |
-| :--- | :--- | :--- |
-| **React** | `^18.3.1` | Declarative component UI library |
-| **React DOM** | `^18.3.1` | DOM renderer for React |
-| **Vite** | `^6.0.3` | Next-generation ultra-fast frontend build tool and dev server |
-| **React Router DOM** | `^6.28.0` | Client-side routing foundation |
-
-### Styling & Design
-| Library | Version | Purpose |
-| :--- | :--- | :--- |
-| **Tailwind CSS** | `^3.4.16` | Utility-first CSS framework with custom theme extension |
-| **PostCSS** & **Autoprefixer** | `^8.4.49` / `^10.4.20` | CSS preprocessing and vendor prefixing |
-| **clsx** & **tailwind-merge** | `^2.1.1` / `^2.5.5` | Dynamic, conflict-free class name composition |
-| **Lucide React** | `^1.16.0` | Modern, lightweight SVG icon system |
-
-### Motion & Smooth Scrolling
-| Library | Version | Purpose |
-| :--- | :--- | :--- |
-| **Lenis (`lenis/react`)** | `^1.3.26` | Momentum-based smooth scroll provider |
-| **GSAP (GreenSock)** | `^3.15.0` | High-performance animation engine |
-| **@gsap/react** | `^2.1.2` | React hooks & context lifecycle integration for GSAP |
+* **3D Perspective Radial Hero Carousel**: Staggered text reveal with smooth vanish crossfade into a continuous 3D orbiting card cylinder.
+* **Scroll-Driven Horizontal Showcase**: Pinned viewport with horizontal scroll progress and card entrance transforms powered by GSAP ScrollTrigger.
+* **Live Studio Operating Status**: Real-time India (IST) clock with dynamic open/closed office status badges and SLA metrics.
+* **Seamless Dark / Light Mode**: Instant theme switching with custom CSS color tokens and `localStorage` persistence.
+* **Smooth Inertia Scrolling**: Unified momentum-based scrolling powered by `@studio-freight/lenis`.
+* **Multi-Page Routing**: Complete client-side SPA routing (`Home`, `Work`, `Services`, `About`, `Process`, `Insights`, `Contact`).
+* **Direct WhatsApp Team Routing**: Interactive contact modal with direct links to core engineering leads.
+* **Kinetic Typography & Micro-Interactions**: Scatter hover text, infinite marquees, rotating stamps, and glassmorphic card surfaces.
 
 ---
 
-## 📁 Architecture & Directory Structure
+## 🛠 Tech Stack
 
-```
-three_dot/
-├── .agents/                      # AI Agent & MCP configurations (ignored in git)
-│   └── mcp_config.json           # Local MCP server configurations (e.g., Figma token)
-├── public/                       # Static public assets served directly
-│   ├── creation-bg.jpg           # Ambient background texture overlay
-│   └── three-dot-logo.png        # Official ThreeDot brand mark
-├── src/
-│   ├── assets/                   # Bundled assets & images
-│   │   └── three-dot-logo.png
-│   ├── components/               # Modular UI section components
-│   │   ├── About.jsx             # Agency vision & identity statement
-│   │   ├── ContactModal.jsx      # WhatsApp direct routing & inquiry form modal
-│   │   ├── FinalCTA.jsx          # Bottom conversion spotlight banner
-│   │   ├── Footer.jsx            # Dark minimalist footer with direct contacts
-│   │   ├── Hero.jsx              # Responsive split-column hero with kinetic typography
-│   │   ├── Navbar.jsx            # Sticky frosted navigation with brand & action buttons
-│   │   ├── ProblemSection.jsx    # Realities of modern business operations
-│   │   ├── ProjectShowcase.jsx   # Interactive flagship product & SaaS interactive demos
-│   │   ├── Services.jsx          # Marquee & feature cards for service offerings
-│   │   ├── SplitText.jsx         # Custom GSAP character & word splitting animation
-│   │   └── WhyThreeDot.jsx       # 4-step execution framework
-│   ├── pages/
-│   │   └── Home.jsx              # Main landing page assembling all components & modal state
-│   ├── App.jsx                   # Root application wrapper with Lenis smooth scroll
-│   ├── index.css                 # Global CSS, CSS variables, fonts, and custom utilities
-│   └── main.jsx                  # React DOM entry point
-├── index.html                    # Root HTML document with Google Fonts imports
-├── package.json                  # Scripts, project dependencies & metadata
-├── postcss.config.js             # PostCSS plugin configurations
-├── tailwind.config.js            # Custom color palette, fonts, and keyframes
-├── vercel.json                   # Vercel deployment rewrite rules for SPA routing
-└── vite.config.js                # Vite build and React plugin configuration
-```
+### Core Framework
+* **[React 18](https://react.dev/)** — Component-driven declarative UI framework.
+* **[Vite 6](https://vitejs.dev/)** — Next-generation blazing fast build tool and dev server with HMR.
+* **[React Router DOM v7](https://reactrouter.com/)** — Declarative client-side routing.
+
+### Motion & Physics
+* **[GSAP (GreenSock)](https://greensock.com/)** & **`@gsap/react`** — High-performance timelines and scroll-driven animations.
+* **[Lenis](https://lenis.darkroom.engineering/)** — Lightweight momentum smooth scrolling.
+
+### Styling & UI
+* **[Tailwind CSS](https://tailwindcss.com/)** — Custom utility configuration for fonts, colors, and layout.
+* **[Lucide React](https://lucide.dev/)** — Modern and consistent icon set.
+* **[clsx](https://github.com/lukeed/clsx)** & **[tailwind-merge](https://github.com/dcastil/tailwind-merge)** — Safe dynamic class utilities.
 
 ---
 
-## 🎨 Design System & Theme Tokens
+## 🚀 Getting Started (Manual Setup)
 
-### 1. Color Palette
-Defined in [`tailwind.config.js`](file:///c:/Users/vishv/OneDrive/Desktop/three_dot/tailwind.config.js) and [`src/index.css`](file:///c:/Users/vishv/OneDrive/Desktop/three_dot/src/index.css):
-
-| Token Name | Hex / Value | Usage |
-| :--- | :--- | :--- |
-| `--parchment` | `#f6f3ed` | Primary page background |
-| `--parchment-card` | `#ffffff` | Elevated card surfaces |
-| `--parchment-subtle` | `#ece7de` | Muted card backgrounds / borders |
-| `--charcoal` | `#111315` | Primary headings, dark buttons, text |
-| `--charcoal-2` | `#24272a` | Secondary dark tone |
-| `--gold` | `#b88628` / `#d7a03a` | Brand accent, active states, highlights |
-| `--gold-light` | `#f1c76d` / `#d4a038` | Hover glows, subtle highlights |
-| `--gold-dark` | `#8c6218` / `#9e6a18` | Shadow tints and gradient borders |
-| `--slate` | `#55575b` | Body copy and subheadings |
-| `--line` | `#e2ddd5` | Subtle container borders and dividers |
-
-### 2. Typography
-Loaded in [`index.html`](file:///c:/Users/vishv/OneDrive/Desktop/three_dot/index.html) via Google Fonts:
-* **Headings**: `Manrope` (Variable font: 200–800) — Bold, geometric, modern.
-* **Body / UI**: `DM Sans` (Variable font: 100–1000) — High legibility.
-* **Monospace / Eyebrows**: `Space Mono` (`font-mono`) — Technical badge labels.
-
-### 3. Key Utility Classes
-* `.eyebrow`: Gold uppercase mono subtitle (`text-[11px] font-bold tracking-[0.22em] uppercase font-mono`).
-* `.button-primary`: Dark pill button with hover gold glow (`bg-[#111315] hover:bg-[#b88628] rounded-full`).
-* `.button-secondary`: Crisp white border pill button (`border border-[#e2ddd5] bg-white`).
-* `.animate-marquee-slow`: 38-second infinite smooth marquee for solutions ticker.
-
----
-
-## 🧩 Component Map & Breakdown
-
-### 1. [`src/App.jsx`](file:///c:/Users/vishv/OneDrive/Desktop/three_dot/src/App.jsx)
-Initializes `<ReactLenis>` as the root scrolling provider with `lerp: 0.08` and `duration: 1.2` for weighted momentum scrolling.
-
-### 2. [`src/pages/Home.jsx`](file:///c:/Users/vishv/OneDrive/Desktop/three_dot/src/pages/Home.jsx)
-Central layout orchestrator:
-* Manages global `contactModalOpen` modal state and passes `handleOpenContact` down to children.
-* Renders the static ambient texture background (`/creation-bg.jpg`).
-* Sequentially stacks page sections in semantic order.
-
-### 3. [`src/components/Navbar.jsx`](file:///c:/Users/vishv/OneDrive/Desktop/three_dot/src/components/Navbar.jsx)
-Sticky glassmorphism header (`backdrop-blur-[18px]`, `bg-[#f6f3ed]/90`). Contains desktop links, mobile hamburger drawer, and "Start a project" modal CTA trigger.
-
-### 4. [`src/components/Hero.jsx`](file:///c:/Users/vishv/OneDrive/Desktop/three_dot/src/components/Hero.jsx)
-High-impact opening section. Features `SplitText` animated headline: *"We turn business problems into working systems."* Includes responsive dual layout (grid for desktop, stacked card for mobile).
-
-### 5. [`src/components/ProblemSection.jsx`](file:///c:/Users/vishv/OneDrive/Desktop/three_dot/src/components/ProblemSection.jsx)
-Highlights operational bottlenecks (disconnected tools, slow processes, missed revenue) before introducing solutions.
-
-### 6. [`src/components/Services.jsx`](file:///c:/Users/vishv/OneDrive/Desktop/three_dot/src/components/Services.jsx)
-Displays ThreeDot core offerings across AI, Automation, Custom Software, and Cloud Infrastructure with an infinite marquee ticker.
-
-### 7. [`src/components/WhyThreeDot.jsx`](file:///c:/Users/vishv/OneDrive/Desktop/three_dot/src/components/WhyThreeDot.jsx)
-Explains the 4-step delivery framework:
-1. *Diagnose & Blueprint*
-2. *Prototype & Validate*
-3. *Engineering & Integration*
-4. *Scale & Autonomous Operations*
-
-### 8. [`src/components/ProjectShowcase.jsx`](file:///c:/Users/vishv/OneDrive/Desktop/three_dot/src/components/ProjectShowcase.jsx)
-Interactive product tabs featuring 4 showcased systems:
-* **Revflow Engine**: Dynamic revenue & pricing intelligence for hotels.
-* **Digital Card Platform**: NFC/QR digital business cards with live analytics.
-* **WhatsApp Bot Suite**: Campaign broadcasts & autonomous enquiry handler.
-* **Voice AI Assistant**: Hotel staff task dispatcher and room service voice automation.
-
-Each tab renders a live interactive mock dashboard with interactive widgets, graphs, and metric counters.
-
-### 9. [`src/components/About.jsx`](file:///c:/Users/vishv/OneDrive/Desktop/three_dot/src/components/About.jsx)
-Agency mission statement and foundational engineering principles.
-
-### 10. [`src/components/FinalCTA.jsx`](file:///c:/Users/vishv/OneDrive/Desktop/three_dot/src/components/FinalCTA.jsx)
-Bottom call-to-action spotlight prompting visitors to initiate discussions.
-
-### 11. [`src/components/Footer.jsx`](file:///c:/Users/vishv/OneDrive/Desktop/three_dot/src/components/Footer.jsx)
-Dark theme footer (`bg-[#111315]`) with direct team WhatsApp contacts, email links, and navigation sitemap.
-
-### 12. [`src/components/ContactModal.jsx`](file:///c:/Users/vishv/OneDrive/Desktop/three_dot/src/components/ContactModal.jsx)
-Accessible modal dialog with `data-lenis-prevent` to isolate scrolling. Includes direct WhatsApp connect buttons for core team members:
-* **Vatsal Vachhani** (`+91 6354283810`)
-* **Vishwas Chaudhary** (`+91 9081452843`)
-* **Dhruvil Patel** (`+91 7990935258`)
-and an interactive lead inquiry form.
-
-### 13. [`src/components/SplitText.jsx`](file:///c:/Users/vishv/OneDrive/Desktop/three_dot/src/components/SplitText.jsx)
-Reusable kinetic typography component wrapping GSAP animations. Splits strings into character/word spans and triggers staggered entry animations on viewport entry.
-
----
-
-## 🤖 AI Agent & Model Guidance (Editing & Customization)
-
-When an AI model, LLM, or coding agent modifies this project, adhere strictly to these rules:
-
-### 1. Style & Aesthetic Rules
-* **Preserve the Color Scheme**: Never replace `#f6f3ed` (Parchment), `#111315` (Charcoal), or `#b88628` (Gold) with generic colors.
-* **Glassmorphism & Borders**: Use subtle borders (`border-[#e2ddd5]`) and backdrop filters (`backdrop-blur-md` or `backdrop-blur-[18px]`).
-* **Buttons**: Always use the predefined `.button-primary` and `.button-secondary` utility classes or matching tailwind rounded-full tokens.
-
-### 2. Animation & Lenis Guidelines
-* Modals or scrollable overlays **must** include the attribute `data-lenis-prevent` to prevent Lenis from capturing inner scroll events.
-* For GSAP animations, always wrap refs properly and ensure cleanup inside `useEffect` or `useGSAP`.
-
-### 3. Adding a New Showcase Project
-To add a new project to the interactive showcase:
-1. Open [`src/components/ProjectShowcase.jsx`](file:///c:/Users/vishv/OneDrive/Desktop/three_dot/src/components/ProjectShowcase.jsx).
-2. Add a new object to the `projects` array with: `id`, `badge`, `label`, `title`, `description`, `features`, and `cta`.
-3. Add a corresponding visual preview mockup inside the `renderPreview(activeProject.id)` switch block.
-
-### 4. Updating Team Contact Info
-To modify WhatsApp links or team member names, edit the `teamContacts` array in both [`src/components/ContactModal.jsx`](file:///c:/Users/vishv/OneDrive/Desktop/three_dot/src/components/ContactModal.jsx) and [`src/components/Footer.jsx`](file:///c:/Users/vishv/OneDrive/Desktop/three_dot/src/components/Footer.jsx).
-
----
-
-## 💻 Manual Installation & Run Guide
+Follow these step-by-step instructions to run the project manually on your local machine.
 
 ### Prerequisites
-* **Node.js**: `v18.0.0` or higher (Recommended: LTS v20+)
-* **npm**: `v9.0.0` or higher (or `pnpm` / `yarn`)
 
-### 1. Install Dependencies
-Open a terminal in the root directory and run:
+Ensure you have the following installed on your machine:
+* **[Node.js](https://nodejs.org/)** (v18.0.0 or higher recommended, e.g. Node 20 LTS)
+* **npm** (v9.0.0+), **pnpm**, or **yarn**
+* **Git**
+
+Verify your Node.js and npm versions:
 ```bash
-npm install
+node -v
+npm -v
 ```
 
-### 2. Start the Local Development Server
+---
+
+### Installation
+
+1. **Clone the repository:**
+   ```bash
+   git clone https://github.com/TCUNIVERSAL/ThreeDot-website.git
+   ```
+
+2. **Navigate to the project root:**
+   ```bash
+   cd ThreeDot-website
+   # or cd three_dot
+   ```
+
+3. **Switch to your working branch (optional):**
+   ```bash
+   git checkout Vishwas
+   ```
+
+4. **Install project dependencies:**
+   ```bash
+   npm install
+   ```
+
+---
+
+### Running Locally
+
+Start the local development server with Hot Module Replacement (HMR):
+
 ```bash
 npm run dev
 ```
-* The local dev server will start at: `http://localhost:5173/`
-* Includes Hot Module Replacement (HMR) for instant preview upon saving files.
 
-### 3. Build for Production
-To create an optimized production build in the `/dist` directory:
+Once started, open your web browser and navigate to:
+```
+http://localhost:5173
+```
+*(or the local port shown in your terminal, e.g. `http://localhost:3000`)*
+
+---
+
+### Building for Production
+
+To create an optimized, minified production build:
+
 ```bash
 npm run build
 ```
 
-### 4. Preview the Production Build Locally
+The compiled output will be generated inside the `/dist` folder.
+
+---
+
+### Previewing the Build
+
+To test and preview the production build locally before deploying:
+
 ```bash
 npm run preview
 ```
 
 ---
 
-## 🚀 Deployment Guide
+## 📂 Project Architecture & Directory Structure
 
-### Deploying to Vercel (Recommended)
-This repository contains a [`vercel.json`](file:///c:/Users/vishv/OneDrive/Desktop/three_dot/vercel.json) file configured with client-side SPA rewrites:
-```json
-{
-  "rewrites": [
-    { "source": "/(.*)", "destination": "/index.html" }
-  ]
-}
+```
+three_dot/
+├── public/                       # Static public assets
+│   ├── what-we-engineer/         # Showcase project photography & assets
+│   ├── creation-bg.jpg           # Ambient background texture
+│   └── three-dot-logo.png        # Brand logo
+├── src/
+│   ├── assets/                   # Bundled UI assets
+│   ├── components/               # Reusable UI & section components
+│   │   ├── About.jsx             # About summary statement
+│   │   ├── AnimatedCounter.jsx   # Numerical ticker animation
+│   │   ├── ContactModal.jsx      # WhatsApp routing & contact modal dialog
+│   │   ├── CylinderShowcase.jsx  # Horizontal scroll-driven project showcase
+│   │   ├── FinalCTA.jsx          # Bottom conversion banner
+│   │   ├── Footer.jsx            # Studio footer with live IST timezone clock
+│   │   ├── Hero.jsx              # 3D orbiting cylinder & kinetic headline
+│   │   ├── HoverImagePreview.jsx # Interactive cursor-following thumbnail previews
+│   │   ├── InfiniteMarquee.jsx   # Continuous marquee ribbon ticker
+│   │   ├── Locations.jsx         # India HQ studio operating status & quote
+│   │   ├── Navbar.jsx            # Sticky blurred navigation & theme toggle
+│   │   ├── OfficeStatus.jsx      # Live office availability status badge
+│   │   ├── PageTransition.jsx    # Smooth page route transition wrapper
+│   │   ├── Preloader.jsx         # Initial page load branded animation
+│   │   ├── ProblemSection.jsx    # Business bottlenecks vs. engineering solutions
+│   │   ├── ProjectShowcase.jsx   # Interactive flagship SaaS system tabs
+│   │   ├── RotatingStamp.jsx     # Interactive circular spinning stamp badge
+│   │   ├── ScatterText.jsx       # Kinetic scatter letter hover interaction
+│   │   ├── ScrollToTop.jsx       # Automatic scroll reset on route navigation
+│   │   ├── Services.jsx          # Core service capability modules
+│   │   ├── WhatWeEngineer.jsx    # Core engineering pillars
+│   │   └── WhyThreeDot.jsx       # 4-stage delivery execution framework
+│   ├── pages/                    # Multi-page application views
+│   │   ├── About.jsx             # /about
+│   │   ├── Contact.jsx           # /contact
+│   │   ├── Home.jsx              # / (Landing page)
+│   │   ├── Insights.jsx          # /insights
+│   │   ├── Process.jsx           # /process
+│   │   ├── Services.jsx          # /services
+│   │   └── Work.jsx              # /work
+│   ├── App.jsx                   # Root layout, Lenis provider & route switch
+│   ├── index.css                 # Global CSS variables, typography & utility tokens
+│   └── main.jsx                  # React DOM initialization
+├── index.html                    # Root HTML document & Google Fonts imports
+├── package.json                  # Dependencies & script commands
+├── postcss.config.js             # PostCSS plugins
+├── tailwind.config.js            # Tailwind theme customization
+├── vercel.json                   # SPA client-side rewrite rules
+└── vite.config.js                # Vite build and plugin configuration
 ```
 
-1. Push your changes to GitHub.
-2. Import the repository in [Vercel](https://vercel.com).
-3. Framework Preset: **Vite**.
-4. Build Command: `npm run build`.
-5. Output Directory: `dist`.
-6. Click **Deploy**.
+---
+
+## 🎨 Design System & Theme Tokens
+
+The site utilizes a luxury editorial color palette tailored via CSS custom variables in `src/index.css`:
+
+| Token | Light Mode Value | Dark Mode Value | Usage |
+| :--- | :--- | :--- | :--- |
+| `--parchment` | `#f6f3ed` | `#111315` | Main document background |
+| `--parchment-card` | `#ffffff` | `#181a1c` | Elevated card surfaces |
+| `--charcoal` | `#111315` | `#f6f3ed` | Primary headline & typography |
+| `--gold` | `#b88628` | `#d7a03a` | Brand highlight & accent |
+| `--slate` | `#55575b` | `#a3a099` | Body text & subtitles |
+| `--line` | `#e2ddd5` | `rgba(255,255,255,0.1)` | Subtle card borders & dividers |
+
+### Typography
+* **Headings**: `Manrope` (200–800 variable weight)
+* **Body**: `DM Sans` (100–1000 variable weight)
+* **Monospace / Badges**: `Space Mono` (`font-mono`)
 
 ---
 
-## 🔌 MCP Integration Notes
+## 🧭 Pages & Routing
 
-This project supports **Model Context Protocol (MCP)** integrations for AI-assisted workflows:
-
-* **Figma MCP Server**: Configured via [`.agents/mcp_config.json`](file:///c:/Users/vishv/OneDrive/Desktop/three_dot/.agents/mcp_config.json). Add your free Figma Personal Access Token to inspect frames and export layouts directly to code.
-* **Mobbin MCP**: Connects via OAuth in the IDE MCP panel to search reference UI patterns and flow designs.
+| Route | Page | Description |
+| :--- | :--- | :--- |
+| `/` | `Home` | Complete agency showcase, 3D hero, and interactive projects |
+| `/work` | `Work` | Detailed archive of client systems and case studies |
+| `/services` | `Services` | Full breakdown of AI, automation, and software services |
+| `/about` | `About` | Studio philosophy, team identity, and engineering principles |
+| `/process` | `Process` | 4-step diagnostic-to-deployment execution roadmap |
+| `/insights` | `Insights` | Technical engineering articles, AI research, and architecture notes |
+| `/contact` | `Contact` | Full contact form, team direct links, and project estimation |
 
 ---
 
-*© ThreeDot Software Solutions. All rights reserved.*
+## 🌐 Deployment
+
+### Deploying to Vercel (Recommended)
+
+1. Push your latest code to GitHub:
+   ```bash
+   git push -u origin Vishwas
+   ```
+2. Link your repository on [Vercel](https://vercel.com).
+3. Select **Vite** as the framework preset.
+4. Set Build Command: `npm run build` and Output Directory: `dist`.
+5. Deploy. The included `vercel.json` ensures all client-side routes redirect to `/index.html`.
+
+---
+
+## ❓ Troubleshooting & Common Issues
+
+### 1. Large Media File Push Rejections (`GH001`)
+* **Issue:** GitHub blocks pushes containing files larger than 100 MB (e.g. `.mp4` recordings).
+* **Fix:** Ensure video files are ignored in `.gitignore` or stored on external cloud storage / CDN.
+
+### 2. Node / Dependency Version Conflicts
+* **Issue:** Dependency tree warnings during `npm install`.
+* **Fix:** Use Node.js 18+ or 20+ LTS, then run:
+  ```bash
+  npm install --legacy-peer-deps
+  ```
+
+### 3. Port in Use
+* If port `5173` or `3000` is already in use, Vite will automatically switch to the next available port (e.g. `5174`).
+
+---
+
+## 👥 Team & Contact
+
+**ThreeDot Software Solutions**  
+*HQ: Gujarat, India*
+
+* **Vatsal Vachhani** — Engineering & AI Architecture
+* **Vishwas Chaudhary** — Lead Systems & Frontend Engineering
+* **Dhruvil Patel** — Product & Business Operations
+
+Connect with us: [threedot.tech](https://threedot.tech) • Direct WhatsApp inquiries available via the website contact modal.
+
+---
+
+<div align="center">
+  <sub>Built with precision by the THREE•DOT Engineering Team. © 2026 All Rights Reserved.</sub>
+</div>
